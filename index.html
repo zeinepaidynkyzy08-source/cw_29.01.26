@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Sunnyside agency landing page</title>
+
+  <!-- Fonts and improved header styles (beginner friendly) -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Kumbh+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue: hsl(193,78%,56%);
+      --cream: #f6f2ef;
+      --dark:#2b2b2b;
+      --white: #ffffff;
+    }
+
+    *{
+      box-sizing:border-box
+    }
+    body{
+      margin:0;
+      font-family:'Kumbh Sans', Arial, Helvetica, sans-serif;
+      color:var(--dark);
+      background:var(--cream)
+    }
+
+    .site-header{
+      background:var(--blue);
+      color:var(--white);
+      position:relative; 
+      overflow:hidden
+    }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:20px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .logo{
+      height:30px
+    }
+
+    .nav-list{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+    .nav-list a{
+      color:rgba(37, 32, 32, 0.95);
+      text-decoration:none;
+      font-weight:700;
+      font-size:15px;
+    }
+    .contact-btn{
+      background:var(--white);
+      color:var(--blue);
+      padding:10px 18px;
+      border-radius:28px;
+      font-weight:800;
+      box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .menu-toggle{
+      background:none;
+      border:0;
+      display:none;
+      cursor:pointer;
+      padding:8px;
+    }
+    .menu-toggle img{
+      height:20px;
+      display:block;
+    }
+
+    .hero{
+      position:absolute;
+      top:14vh;
+      left:50%;
+      transform:translateX(-50%);
+      text-align:center;
+      z-index:3;
+      padding:0 16px;
+    }
+    .hero h1{
+      font-family:'DM Serif Display', serif;
+      font-weight:400;
+      font-size:56px;
+      letter-spacing:6px;
+      margin:0;
+      color:var(--white);
+      text-shadow:0 3px 0 rgba(0,0,0,0.08);
+    }
+    .arrow{
+      width:36px;
+      height:auto;
+      margin-top:12px;
+      opacity:0.95;
+    }
+
+    .hero-image{
+      position:relative;
+    }
+    .hero-image img{
+      display:block;
+      width:100%;
+      height:55vh;
+      object-fit:cover;
+      filter:saturate(1.05) contrast(1.02);
+    }
+    .hero-image::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));
+      pointer-events:none;
+    }
+
+    .mobile-nav{
+      display:none;
+    }
+    .mobile-nav ul{
+      list-style:none;
+      padding:20px;
+      margin:0;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .mobile-nav a{
+      color:var(--dark);
+      text-decoration:none;
+      font-weight:800;
+      padding:8px 0;
+    }
+
+    @media (max-width:700px){
+      .nav-list{
+        display:none;
+      }
+      .menu-toggle{
+        display:block;
+      }
+
+      .hero{
+        top:10vh;
+      }
+      .hero h1{
+        font-size:36px;
+      }
+
+      .mobile-nav{
+        display:block;
+        position:absolute;
+        left:16px;
+        right:16px;
+        top:72px;
+        background:var(--white);
+        border-radius:10px;
+        box-shadow:0 14px 40px rgba(0,0,0,0.16);
+        transform-origin:top;
+        transform:scaleY(0);
+        transition:transform 260ms ease;
+      }
+      .mobile-nav.open{
+        transform:scaleY(1);
+      }
+
+      .mobile-nav .contact-btn{
+        display:inline-block;
+        text-align:center;
+        background:var(--blue);
+        color:var(--white);
+        border-radius:28px;
+        padding:12px 0;
+      }
+    }
+
+    a:focus{
+      outline:3px solid rgba(255,255,255,0.25);
+      outline-offset:3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img src="./logo.svg" alt="sunnyside logo" class="logo">
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#" class="contact-btn">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <img src="./icon-hamburger.svg" alt="menu icon">
+      </button>
+    </div>
+
+    <div class="hero" role="banner">
+      <h1>WE ARE CREATIVES</h1>
+      <img src="./icon-arrow-down.svg" class="arrow" alt="arrow down">
+    </div>
+
+    <div class="hero-image">
+      <img src="./image-header.jpg" alt="Orange slice">
+    </div>
+
+    <nav id="mobile-menu" class="mobile-nav" aria-hidden="true">
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#" style="color: black;" class="contact-btn">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <script>
+    const menuBtn = document.querySelector('.menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', function() {
+      const isOpen = mobileMenu.classList.toggle('open');
+      this.setAttribute('aria-expanded', String(isOpen));
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target) && mobileMenu.classList.contains('open')) {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
